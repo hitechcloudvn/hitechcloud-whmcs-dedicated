@@ -1,11 +1,18 @@
-# HiTechCloud Dedicated / bare-metal servers and colocation for WHMCS
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Dedicated Server for WHMCS: Dedicated Server from HiTechCloud as a WHMCS product: order, renewal and customer controls"></p>
 
-[Tiếng Việt](README.vi.md)
+# HiTechCloud Dedicated Server for WHMCS
 
-WHMCS provisioning module `hitechcloud_dedicated`: resell HiTechCloud **Dedicated / bare-metal servers and colocation** services through the
-public User API of my.hitechcloud.vn. Needs the core addon
-[hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core), which holds the credentials, the HTTP client
-(official PHP SDK), product import and the daily sync.
+**English** · [Tiếng Việt](README.vi.md)
+
+WHMCS provisioning module `hitechcloud_dedicated` for resellers of HiTechCloud. It sells dedicated and bare-metal servers, and colocation, and calls the public User API of [my.hitechcloud.vn](https://my.hitechcloud.vn) to order, renew, suspend and cancel each service. It needs the core addon [hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core), which stores the credentials, imports products and runs the daily sync.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-whmcs-dedicated-en.pptx), [PDF](docs/presentation/hitechcloud-whmcs-dedicated-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the WHMCS module does: Order on payment; Power and PDU ports; Reinstall and rescue; Renewal and upgrade; Suspend with power off; Admin service tab"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Customer pays → Module orders → Invoice settled → Server handed over"></p>
 
 ## Function mapping
 
@@ -14,16 +21,12 @@ public User API of my.hitechcloud.vn. Needs the core addon
 | CreateAccount | `POST /order/{product}` (cycle from the service, configurable options mapped to upstream custom fields), then the invoice is paid from your credit. Idempotent: a retry after a failed payment pays the same invoice, never orders twice |
 | SuspendAccount | Suspend can also power the service off upstream (setting "On suspend" = poweroff). |
 | UnsuspendAccount | Reverses what suspend did (power on if it powered off) |
-| TerminateAccount | `POST /service/{id}/cancel` — a cancellation request, at the end of the upstream period or immediately (setting "On terminate"). Reported as a request, not as a completed deletion |
+| TerminateAccount | `POST /service/{id}/cancel`: a cancellation request, at the end of the upstream period or immediately (setting "On terminate"). Reported as a request, not as a completed deletion |
 | Renew | `POST /service/{id}/renew`, invoice paid from credit |
 | ChangePackage | Only if the service offers the new product in `GET /service/{id}/upgrade`; otherwise refused with a clear error |
 | TestConnection | `GET /details` with the server's token |
 | Client area | Service details from the API (secrets never shown) and the actions below |
 | Admin | Service tab: upstream ID (type an ID to link an existing upstream service), status, next due, order / invoice, notes. Buttons: "Sync from HiTechCloud" and every action below that needs no input (actions with input are in the client area) |
-
-
-
-
 
 ## Service actions
 
@@ -78,3 +81,7 @@ Tests need the core next to the module: `git clone https://github.com/hitechclou
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
